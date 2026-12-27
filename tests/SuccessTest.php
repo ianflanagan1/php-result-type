@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpResultObject\Tests\Core;
+namespace IanFlanagan\PhpResultObject\Tests;
 
-use IanFlanagan\PhpResultObject\Core\Success;
+use IanFlanagan\PhpResultObject\Success;
 use IanFlanagan\PhpResultObject\Tests\Fixtures\ProductCode\ProductCode;
 use PHPUnit\Framework\TestCase;
 

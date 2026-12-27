@@ -9,9 +9,9 @@ A Result object for PHP. A function that can fail returns `Success<T>|Failure<E>
 | `Value` | The interface that marks a type as a value; results and errors are values |
 
 ```php
-use IanFlanagan\PhpResultObject\Core\Failure;
-use IanFlanagan\PhpResultObject\Core\Success;
-use IanFlanagan\PhpResultObject\Core\Value;
+use IanFlanagan\PhpResultObject\Failure;
+use IanFlanagan\PhpResultObject\Success;
+use IanFlanagan\PhpResultObject\Value;
 
 final readonly class Quantity implements Value
 {

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpResultObject\Core;
+namespace IanFlanagan\PhpResultObject;
 
 use NoDiscard;
 use UnitEnum;
