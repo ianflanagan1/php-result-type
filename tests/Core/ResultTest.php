@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace IanFlanagan\PhpResultObject\Tests\Core;
 
-use IanFlanagan\PhpResultObject\Core\Results;
-use IanFlanagan\PhpResultObject\Core\ResultUnion;
+use IanFlanagan\PhpResultObject\Core\Failure;
+use IanFlanagan\PhpResultObject\Core\Success;
 use IanFlanagan\PhpResultObject\Tests\Fixtures\ProductCode\BlankProductCode;
 use IanFlanagan\PhpResultObject\Tests\Fixtures\ProductCode\MalformedProductCode;
 use IanFlanagan\PhpResultObject\Tests\Fixtures\ProductCode\ProductCode;
@@ -16,7 +16,7 @@ use IanFlanagan\PhpResultObject\Tests\Fixtures\Quantity\Quantity;
 use IanFlanagan\PhpResultObject\Tests\Fixtures\Quantity\QuantityErrorUnion;
 use PHPUnit\Framework\TestCase;
 
-final class ResultUnionTest extends TestCase
+final class ResultTest extends TestCase
 {
     public function test_a_function_that_can_fail_returns_a_success_holding_what_it_made(): void
     {
@@ -44,11 +44,11 @@ final class ResultUnionTest extends TestCase
      * What a caller says of a parsed quantity: it tells a success from a failure, and then
      * matches exhaustively on the error's own family, with no default arm.
      *
-     * @param  ResultUnion<Quantity, QuantityErrorUnion>  $result
+     * @param  Success<Quantity>|Failure<QuantityErrorUnion>  $result
      */
-    private function describeQuantity(ResultUnion $result): string
+    private function describeQuantity(Success|Failure $result): string
     {
-        if (Results::isSuccess($result)) {
+        if ($result instanceof Success) {
             return "Quantity: {$result->value->units}";
         }
 
@@ -61,11 +61,11 @@ final class ResultUnionTest extends TestCase
     /**
      * What a caller says of a parsed product code, as describeQuantity() does for a quantity.
      *
-     * @param  ResultUnion<ProductCode, ProductCodeErrorUnion>  $result
+     * @param  Success<ProductCode>|Failure<ProductCodeErrorUnion>  $result
      */
-    private function describeProductCode(ResultUnion $result): string
+    private function describeProductCode(Success|Failure $result): string
     {
-        if (Results::isSuccess($result)) {
+        if ($result instanceof Success) {
             return "Product code: {$result->value->code}";
         }
 

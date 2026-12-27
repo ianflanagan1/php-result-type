@@ -7,13 +7,12 @@ namespace IanFlanagan\PhpResultObject\Core;
 use NoDiscard;
 
 /**
- * The result of a function that made no value, holding why.
+ * The result of a function that made no value, holding why. A caller matches exhaustively on the
+ * error's own sealed family, or returns the Failure as it is.
  *
  * @template-covariant E of ResultErrorInterface
- *
- * @implements ResultUnion<never, E>
  */
-final readonly class Failure implements ResultUnion
+final readonly class Failure implements Value
 {
     /**
      * @param  E  $error

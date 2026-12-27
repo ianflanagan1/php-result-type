@@ -8,13 +8,18 @@ use NoDiscard;
 use UnitEnum;
 
 /**
- * The result of a function that made its value.
+ * The result of a function that made its value. A function that can fail returns
+ * Success<T>|Failure<E>, a union closed by its two final classes. A caller tells the two apart
+ * with instanceof, which keeps the type arguments, and PHPStan refuses a read of the value until
+ * it has.
+ *
+ * The shared equality function compares two results by what they hold, so the value is one it can
+ * compare: a value, an enum case, an array, a scalar or null, never a standard-library or
+ * third-party object.
  *
  * @template-covariant T of Value|UnitEnum|array<array-key, mixed>|string|int|float|bool|null
- *
- * @implements ResultUnion<T, never>
  */
-final readonly class Success implements ResultUnion
+final readonly class Success implements Value
 {
     /**
      * @param  T  $value

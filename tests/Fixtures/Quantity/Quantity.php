@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace IanFlanagan\PhpResultObject\Tests\Fixtures\Quantity;
 
 use IanFlanagan\PhpResultObject\Core\Failure;
-use IanFlanagan\PhpResultObject\Core\ResultUnion;
 use IanFlanagan\PhpResultObject\Core\Success;
 use IanFlanagan\PhpResultObject\Core\Value;
 use NoDiscard;
@@ -17,10 +16,10 @@ final readonly class Quantity implements Value
     }
 
     /**
-     * @return ResultUnion<self, QuantityErrorUnion>
+     * @return Success<self>|Failure<QuantityErrorUnion>
      */
     #[NoDiscard]
-    public static function parse(string $input): ResultUnion
+    public static function parse(string $input): Success|Failure
     {
         if (preg_match('/^-?\d+$/', $input) !== 1) {
             return Failure::of(NotAWholeNumber::fromInput($input));

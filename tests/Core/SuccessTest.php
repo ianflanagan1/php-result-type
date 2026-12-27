@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace IanFlanagan\PhpResultObject\Tests\Core;
 
-use IanFlanagan\PhpResultObject\Core\Results;
 use IanFlanagan\PhpResultObject\Core\Success;
 use IanFlanagan\PhpResultObject\Tests\Fixtures\ProductCode\ProductCode;
 use PHPUnit\Framework\TestCase;
@@ -21,7 +20,7 @@ final class SuccessTest extends TestCase
     public function test_a_success_holds_a_value_object_with_its_properties(): void
     {
         $parsed = ProductCode::parse('ABC-1234');
-        if (! Results::isSuccess($parsed)) {
+        if (! $parsed instanceof Success) {
             $this->fail('ABC-1234 is a product code');
         }
 

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace IanFlanagan\PhpResultObject\Tests\Fixtures\ProductCode;
 
 use IanFlanagan\PhpResultObject\Core\Failure;
-use IanFlanagan\PhpResultObject\Core\ResultUnion;
 use IanFlanagan\PhpResultObject\Core\Success;
 use IanFlanagan\PhpResultObject\Core\Value;
 use NoDiscard;
@@ -17,10 +16,10 @@ final readonly class ProductCode implements Value
     }
 
     /**
-     * @return ResultUnion<self, ProductCodeErrorUnion>
+     * @return Success<self>|Failure<ProductCodeErrorUnion>
      */
     #[NoDiscard]
-    public static function parse(string $input): ResultUnion
+    public static function parse(string $input): Success|Failure
     {
         if ($input === '') {
             return Failure::of(BlankProductCode::create());

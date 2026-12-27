@@ -1,6 +1,6 @@
 # php-result-object
 
-A Result object for PHP: `ResultUnion`, `Success`, `Failure`, `Results`, `ResultErrorInterface` and `Value`, in `src/Core/`.
+A Result object for PHP: `Success`, `Failure`, `ResultErrorInterface` and `Value`, in `src/Core/`.
 
 ## Checks
 
@@ -47,7 +47,7 @@ into `vendor/`: a change to the preset takes effect here at once.
 ## Layout
 
 - `src/Core/`: the result types, pure value code, in php-ianf-strict-baseline's core layer, so its rule that core code reaches nothing impure checks them
-- `tests/Core/`: one test file for each of `Results`, `Success`, `Failure`, `ResultUnion` and `Value`, and in `tests/Fixtures/` the value objects and error unions they are built on (`ProductCode`, `Quantity`). Tests find a success with `Results::isSuccess()`, and compare the scalars a value holds with `assertSame()`: this package has no shared equality function, so they never compare two objects
+- `tests/Core/`: one test file for each of `Success`, `Failure` and `Value`, `ResultTest` for how a caller tells a `Success<T>|Failure<E>` apart, and in `tests/Fixtures/` the value objects and error unions they are built on (`ProductCode`, `Quantity`). Tests find a success with `instanceof Success`, and compare the scalars a value holds with `assertSame()`: this package has no shared equality function, so they never compare two objects
 
 Parallel agent sessions each work in a slot of the agent worktree pool
 (`task agent:start`; see `~/projects/go/agent-worktrees/README.md`), configured by

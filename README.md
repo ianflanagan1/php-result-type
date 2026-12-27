@@ -1,19 +1,15 @@
 # php-result-object
 
-A Result object for PHP. A function that can fail returns a `ResultUnion<T, E>`: a `Success<T>` holding the value it made, or a `Failure<E>` holding why it made none. It never throws for a failure its caller could handle, and never returns `false`, `null` or a string to mean one.
+A Result object for PHP. A function that can fail returns `Success<T>|Failure<E>`: a `Success<T>` holding the value it made, or a `Failure<E>` holding why it made none. It never throws for a failure its caller could handle, and never returns `false`, `null` or a string to mean one.
 
 | Class | What it is |
 |---|---|
-| `ResultUnion` | The sealed union of `Success` and `Failure`, covariant in both type arguments, so a function returns the `Failure` another gave it as it is |
-| `Success`, `Failure` | Its two variants, built by `Success::of($value)` and `Failure::of($error)`, both marked `#[\NoDiscard]` |
-| `Results` | The functions over a result: `Results::isSuccess($result)`, which narrows a result to its variant and keeps the type arguments that `instanceof Success` drops |
+| `Success`, `Failure` | The two results, built by `Success::of($value)` and `Failure::of($error)`, both marked `#[\NoDiscard]`. Each is covariant in its type argument, and a function returns the `Failure` another gave it as it is |
 | `ResultErrorInterface` | The interface every error type implements: an enum, or a sealed union's interface that extends it |
 | `Value` | The interface that marks a type as a value; results and errors are values |
 
 ```php
 use IanFlanagan\PhpResultObject\Core\Failure;
-use IanFlanagan\PhpResultObject\Core\Results;
-use IanFlanagan\PhpResultObject\Core\ResultUnion;
 use IanFlanagan\PhpResultObject\Core\Success;
 use IanFlanagan\PhpResultObject\Core\Value;
 
@@ -22,10 +18,10 @@ final readonly class Quantity implements Value
     private function __construct(public int $units) {}
 
     /**
-     * @return ResultUnion<self, QuantityErrorUnion>
+     * @return Success<self>|Failure<QuantityErrorUnion>
      */
     #[\NoDiscard]
-    public static function parse(string $input): ResultUnion
+    public static function parse(string $input): Success|Failure
     {
         if (preg_match('/^-?\d+$/', $input) !== 1) {
             return Failure::of(NotAWholeNumber::fromInput($input));
@@ -38,7 +34,7 @@ final readonly class Quantity implements Value
 }
 
 $result = Quantity::parse($text);
-if (Results::isSuccess($result)) {
+if ($result instanceof Success) {
     $result->value->units;                     // a Quantity
 } else {
     $message = match (true) {
@@ -47,6 +43,8 @@ if (Results::isSuccess($result)) {
     };
 }
 ```
+
+Declare the return type as the union, `Success<T>|Failure<E>`, never as an interface the two share: `instanceof` keeps the type arguments of a union's members, and drops those of a generic interface. PHPStan refuses `$result->value` until the caller has ruled out `Failure`.
 
 A caller matches exhaustively on the error's own family, with no `default` arm, so that adding an error to the family fails PHPStan at every match that must handle it. `tests/Fixtures/` holds this `Quantity` and a `ProductCode`, with their error unions, and the tests state how each class behaves.
 
