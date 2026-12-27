@@ -1,6 +1,6 @@
-# php-result-object
+# php-result-type
 
-A Result object for PHP. A function that can fail returns `Success<T>|Failure<E>`: a `Success<T>` holding the value it made, or a `Failure<E>` holding why it made none. It never throws for a failure its caller could handle, and never returns `false`, `null` or a string to mean one.
+A result type for PHP. A function that can fail returns `Success<T>|Failure<E>`: a `Success<T>` holding the value it made, or a `Failure<E>` holding why it made none. It never throws for a failure its caller could handle, and never returns `false`, `null` or a string to mean one.
 
 | Class | What it is |
 |---|---|
@@ -9,9 +9,9 @@ A Result object for PHP. A function that can fail returns `Success<T>|Failure<E>
 | `Value` | The interface that marks a type as a value; results and errors are values |
 
 ```php
-use IanFlanagan\PhpResultObject\Failure;
-use IanFlanagan\PhpResultObject\Success;
-use IanFlanagan\PhpResultObject\Value;
+use IanFlanagan\PhpResultType\Failure;
+use IanFlanagan\PhpResultType\Success;
+use IanFlanagan\PhpResultType\Value;
 
 final readonly class Quantity implements Value
 {

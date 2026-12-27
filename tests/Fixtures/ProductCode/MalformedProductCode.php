@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpResultObject\Tests\Fixtures\ProductCode;
+namespace IanFlanagan\PhpResultType\Tests\Fixtures\ProductCode;
 
 final readonly class MalformedProductCode implements ProductCodeErrorUnion
 {

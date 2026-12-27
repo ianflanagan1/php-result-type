@@ -1,6 +1,6 @@
-# php-result-object
+# php-result-type
 
-A Result object for PHP: `Success`, `Failure`, `ResultErrorInterface` and `Value`, in `src/`.
+A result type for PHP: `Success`, `Failure`, `ResultErrorInterface` and `Value`, in `src/`.
 
 ## Checks
 
@@ -51,7 +51,7 @@ into `vendor/`: a change to the preset takes effect here at once.
 
 Parallel agent sessions each work in a slot of the agent worktree pool
 (`task agent:start`; see `~/projects/go/agent-worktrees/README.md`), configured by
-`.config/agent-worktrees.toml`. A slot is at `~/agent-worktrees/php/php-result-object/slot-NN`,
+`.config/agent-worktrees.toml`. A slot is at `~/agent-worktrees/php/php-result-type/slot-NN`,
 so a path to anything outside the repository must not be relative:
 `devbox.json` and `composer.json` both name the preset through `$HOME`, and each slot installs its own `vendor/` from `composer.lock`.
 

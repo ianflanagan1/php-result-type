@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpResultObject\Tests;
+namespace IanFlanagan\PhpResultType\Tests;
 
-use IanFlanagan\PhpResultObject\Success;
-use IanFlanagan\PhpResultObject\Tests\Fixtures\ProductCode\ProductCode;
+use IanFlanagan\PhpResultType\Success;
+use IanFlanagan\PhpResultType\Tests\Fixtures\ProductCode\ProductCode;
 use PHPUnit\Framework\TestCase;
 
 final class SuccessTest extends TestCase

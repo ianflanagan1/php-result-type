@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpResultObject\Tests;
+namespace IanFlanagan\PhpResultType\Tests;
 
-use IanFlanagan\PhpResultObject\Failure;
-use IanFlanagan\PhpResultObject\Success;
-use IanFlanagan\PhpResultObject\Tests\Fixtures\ProductCode\BlankProductCode;
-use IanFlanagan\PhpResultObject\Tests\Fixtures\ProductCode\MalformedProductCode;
-use IanFlanagan\PhpResultObject\Tests\Fixtures\ProductCode\ProductCode;
-use IanFlanagan\PhpResultObject\Tests\Fixtures\ProductCode\ProductCodeErrorUnion;
-use IanFlanagan\PhpResultObject\Tests\Fixtures\Quantity\NotAWholeNumber;
-use IanFlanagan\PhpResultObject\Tests\Fixtures\Quantity\NotPositive;
-use IanFlanagan\PhpResultObject\Tests\Fixtures\Quantity\Quantity;
-use IanFlanagan\PhpResultObject\Tests\Fixtures\Quantity\QuantityErrorUnion;
+use IanFlanagan\PhpResultType\Failure;
+use IanFlanagan\PhpResultType\Success;
+use IanFlanagan\PhpResultType\Tests\Fixtures\ProductCode\BlankProductCode;
+use IanFlanagan\PhpResultType\Tests\Fixtures\ProductCode\MalformedProductCode;
+use IanFlanagan\PhpResultType\Tests\Fixtures\ProductCode\ProductCode;
+use IanFlanagan\PhpResultType\Tests\Fixtures\ProductCode\ProductCodeErrorUnion;
+use IanFlanagan\PhpResultType\Tests\Fixtures\Quantity\NotAWholeNumber;
+use IanFlanagan\PhpResultType\Tests\Fixtures\Quantity\NotPositive;
+use IanFlanagan\PhpResultType\Tests\Fixtures\Quantity\Quantity;
+use IanFlanagan\PhpResultType\Tests\Fixtures\Quantity\QuantityErrorUnion;
 use PHPUnit\Framework\TestCase;
 
 final class ResultTest extends TestCase

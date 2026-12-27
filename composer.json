@@ -1,6 +1,6 @@
 {
-    "name": "ianflanagan1/php-result-object",
-    "description": "Result object",
+    "name": "ianflanagan1/php-result-type",
+    "description": "A result type for PHP, Success<T>|Failure<E>: the value a function made, or why it made none",
     "type": "library",
     "license": "proprietary",
     "require": {
@@ -31,12 +31,12 @@
     "prefer-stable": true,
     "autoload": {
         "psr-4": {
-            "IanFlanagan\\PhpResultObject\\": "src/"
+            "IanFlanagan\\PhpResultType\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "IanFlanagan\\PhpResultObject\\Tests\\": "tests/"
+            "IanFlanagan\\PhpResultType\\Tests\\": "tests/"
         }
     },
     "config": {

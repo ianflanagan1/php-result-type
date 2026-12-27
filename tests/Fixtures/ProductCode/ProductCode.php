@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace IanFlanagan\PhpResultObject\Tests\Fixtures\ProductCode;
+namespace IanFlanagan\PhpResultType\Tests\Fixtures\ProductCode;
 
-use IanFlanagan\PhpResultObject\Failure;
-use IanFlanagan\PhpResultObject\Success;
-use IanFlanagan\PhpResultObject\Value;
+use IanFlanagan\PhpResultType\Failure;
+use IanFlanagan\PhpResultType\Success;
+use IanFlanagan\PhpResultType\Value;
 use NoDiscard;
 
 final readonly class ProductCode implements Value
