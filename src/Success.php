@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace IanFlanagan\PhpResultType;
 
-use NoDiscard;
 use UnitEnum;
 
 /**
@@ -34,7 +33,6 @@ final readonly class Success implements Value
      * @param  V  $value
      * @return self<V>
      */
-    #[NoDiscard]
     public static function of(Value|UnitEnum|array|string|int|float|bool|null $value): self
     {
         return new self($value);

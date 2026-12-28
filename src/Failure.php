@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace IanFlanagan\PhpResultType;
 
-use NoDiscard;
-
 /**
  * The result of a function that made no value, holding why. A caller matches exhaustively on the
  * error's own sealed family, or returns the Failure as it is.
@@ -27,7 +25,6 @@ final readonly class Failure implements Value
      * @param  F  $error
      * @return self<F>
      */
-    #[NoDiscard]
     public static function of(ResultErrorInterface $error): self
     {
         return new self($error);

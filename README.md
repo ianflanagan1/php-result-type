@@ -4,7 +4,7 @@ A result type for PHP. A function that can fail returns `Success<T>|Failure<E>`:
 
 | Class | What it is |
 |---|---|
-| `Success`, `Failure` | The two results, built by `Success::of($value)` and `Failure::of($error)`, both marked `#[\NoDiscard]`. Each is covariant in its type argument, and a function returns the `Failure` another gave it as it is |
+| `Success`, `Failure` | The two results, built by `Success::of($value)` and `Failure::of($error)`. Each is covariant in its type argument, and a function returns the `Failure` another gave it as it is |
 | `ResultErrorInterface` | The interface every error type implements: an enum, or a sealed union's interface that extends it |
 | `Value` | The interface that marks a type as a value; results and errors are values |
 
@@ -20,7 +20,6 @@ final readonly class Quantity implements Value
     /**
      * @return Success<self>|Failure<QuantityErrorUnion>
      */
-    #[\NoDiscard]
     public static function parse(string $input): Success|Failure
     {
         if (preg_match('/^-?\d+$/', $input) !== 1) {
@@ -44,7 +43,7 @@ if ($result instanceof Success) {
 }
 ```
 
-Declare the return type as the union, `Success<T>|Failure<E>`, never as an interface the two share: `instanceof` keeps the type arguments of a union's members, and drops those of a generic interface. PHPStan refuses `$result->value` until the caller has ruled out `Failure`.
+Declare the return type as the union, `Success<T>|Failure<E>`, never as an interface the two share: `instanceof` keeps the type arguments of a union's members, and drops those of a generic interface. PHPStan refuses `$result->value` until the caller has ruled out `Failure`, and phpstan-no-dropped-return-values, listing `Success` and `Failure` in its `resultTypes`, reports a call that drops a result.
 
 A caller matches exhaustively on the error's own family, with no `default` arm, so that adding an error to the family fails PHPStan at every match that must handle it. `tests/Fixtures/` holds this `Quantity` and a `ProductCode`, with their error unions, and the tests state how each class behaves.
 
