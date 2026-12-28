@@ -22,10 +22,13 @@ final readonly class Quantity implements Value
         if (preg_match('/^-?\d+$/', $input) !== 1) {
             return Failure::of(NotAWholeNumber::fromInput($input));
         }
+
         $units = (int) $input;
+
         if ($units <= 0) {
             return Failure::of(NotPositive::fromUnits($units));
         }
+
         return Success::of(new self($units));
     }
 }

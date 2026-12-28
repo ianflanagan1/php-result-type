@@ -22,9 +22,11 @@ final readonly class ProductCode implements Value
         if ($input === '') {
             return Failure::of(BlankProductCode::create());
         }
+
         if (preg_match('/^[A-Z]{3}-\d{4}$/', $input) !== 1) {
             return Failure::of(MalformedProductCode::fromInput($input));
         }
+
         return Success::of(new self($input));
     }
 }
