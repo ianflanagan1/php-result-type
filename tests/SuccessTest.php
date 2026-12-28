@@ -14,7 +14,10 @@ final class SuccessTest extends TestCase
     {
         $this->assertSame('a1', Success::of('a1')->value);
         $this->assertSame(42, Success::of(value: 42)->value);
-        $this->assertSame(['x' => 1, 'y' => 2], Success::of(['x' => 1, 'y' => 2])->value);
+        $this->assertSame(
+            ['x' => 1, 'y' => 2],
+            Success::of(['x' => 1, 'y' => 2])->value,
+        );
     }
 
     public function test_a_success_holds_a_value_object_with_its_properties(): void
