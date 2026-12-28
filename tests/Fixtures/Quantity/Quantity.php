@@ -19,7 +19,7 @@ final readonly class Quantity implements Value
      */
     public static function parse(string $input): Success|Failure
     {
-        if (preg_match('/^-?\d+$/', $input) !== 1) {
+        if (preg_match('/^-?\d+\z/', $input) !== 1) {
             return Failure::of(NotAWholeNumber::fromInput($input));
         }
 
