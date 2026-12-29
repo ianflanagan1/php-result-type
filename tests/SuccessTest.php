@@ -22,11 +22,11 @@ final class SuccessTest extends TestCase
 
     public function test_a_success_holds_a_value_object_with_its_properties(): void
     {
-        $parsed = ProductCode::parse('ABC-1234');
-        if (! $parsed instanceof Success) {
+        $result = ProductCode::parse('ABC-1234');
+        if (! $result instanceof Success) {
             $this->fail('ABC-1234 is a product code');
         }
 
-        $this->assertSame('ABC-1234', Success::of($parsed->value)->value->code);
+        $this->assertSame('ABC-1234', Success::of($result->value)->value->code);
     }
 }
