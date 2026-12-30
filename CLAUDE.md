@@ -48,10 +48,10 @@ into `vendor/`: a change to the preset takes effect here at once.
 - `src/`: the result types, pure value code
 - `tests/`: one test file for each of `Success`, `Failure` and `Value`, `ResultTest` for how a caller tells a `Success<T>|Failure<E>` apart, and in `tests/Fixtures/` the value objects and error unions they are built on (`ProductCode`, `Quantity`). Tests find a success with `instanceof Success`, and compare the scalars a value holds with `assertSame()`: this package has no shared equality function, so they never compare two objects
 
-Parallel agent sessions each work in a slot of the worktree pool
-(`task pool:start`; see `~/projects/go/pool-worktrees/README.md`), configured by
-`.config/pool-worktrees.toml`. A slot is at `~/pool-worktrees/php/php-result-type/slot-NN`,
-so a path to anything outside the repository must not be relative:
-`devbox.json` and `composer.json` both name the preset through `$HOME`, and each slot installs its own `vendor/` from `composer.lock`.
+Parallel agent sessions each work in a pool worktree (see
+`~/projects/go/pool-worktrees/README.md`), so a path to anything outside the
+repository must not be relative: `devbox.json` and `composer.json` both name the
+preset through `$HOME`, and each pool worktree installs its own `vendor/` from
+`composer.lock`.
 
 @~/projects/go/pool-worktrees/AGENT.md
